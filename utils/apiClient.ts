@@ -22,7 +22,11 @@ const API_MARKER = 'playpbnow.com/api';
 // update_player/delete_player came back 401 "Authentication required". Both
 // hosts are the same PHP tree, so both get the token and the 401 self-heal.
 // Additive: the original marker is still first in the list.
-const API_MARKERS = [API_MARKER, 'peoplestar.com/PlayPBNow/api'];
+// 2026-12-14 security lockdown: the shared beacon module (Play Now feed, beacon
+// chat, create, cancel, extend) lives at playpbnow.com/shared/beacon/api and
+// trusted a user_id in the body. It now checks the Bearer when one is sent, so
+// it is added here (additive) and the signed-in member's token rides along.
+const API_MARKERS = [API_MARKER, 'peoplestar.com/PlayPBNow/api', 'playpbnow.com/shared/beacon/api'];
 
 function isPlayPBNowApiUrl(url: string): boolean {
   for (const marker of API_MARKERS) {
